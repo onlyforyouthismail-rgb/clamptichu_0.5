@@ -1470,6 +1470,35 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
   .seg button{background:linear-gradient(180deg,#2a2f63,#171a40);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:800;min-height:36px;}
   .seg button.selected{background:linear-gradient(180deg,#e8c87e,#b98c3e);color:#2a1c05;border-color:#ffe9b8;}
   .seg button:disabled{opacity:.45;cursor:not-allowed;}
+  /* 제한 시간 선택 (게임 설정 · 대기실 공용) */
+  .turn-seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  .turn-seg button{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:8px 22px;font-size:15px;font-weight:900;min-height:40px;min-width:96px;}
+  .turn-seg button:hover:not(:disabled){box-shadow:0 0 0 1px var(--gold);}
+  .turn-seg button.selected{background:linear-gradient(180deg,#f0d48c,#c9a24d);color:#3a2705;border-color:#e8c87e;box-shadow:0 0 0 1px #ffe9b8,var(--shadow);}
+  .turn-seg button:disabled{opacity:.45;cursor:not-allowed;}
+  #roomTurnLimits{margin-top:0;}
+  #roomTurnLimits button{min-width:76px;padding:6px 14px;font-size:13.5px;min-height:36px;}
+  .setup-note{text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted);margin:8px 4px 0;word-break:keep-all;}
+  @media (max-width:760px){
+    .turn-seg button{min-width:84px;padding:8px 14px;font-size:14px;}
+  }
+  /* 차례 카운트다운: 상태 문구 아래 고정 슬롯이라 차례가 바뀌어도
+     레이아웃이 흔들리지 않는다. 제한 시간이 있는 게임에서만 자리를 차지한다. */
+  .turn-timer{display:none;align-items:center;gap:10px;max-width:720px;height:30px;margin:6px auto 0;padding:4px 14px;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow);position:relative;z-index:2;visibility:hidden;}
+  .turn-timer.slot{display:flex;}
+  .turn-timer.active{visibility:visible;}
+  .turn-timer .tt-label{font-size:13px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38%;}
+  .turn-timer .tt-bar{flex:1;height:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden;}
+  .turn-timer .tt-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e8c87e,#c9a24d);border-radius:99px;transition:width .12s linear;}
+  .turn-timer .tt-sec{font-size:15px;font-weight:900;color:var(--gold2);min-width:46px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .turn-timer.urgent{border-color:var(--them);}
+  .turn-timer.urgent .tt-bar i{background:linear-gradient(90deg,var(--them),#c8102e);}
+  .turn-timer.urgent .tt-sec{color:var(--bad);animation:tt-pulse 1s ease-in-out infinite;}
+  @keyframes tt-pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  @media (prefers-reduced-motion: reduce){
+    .turn-timer.urgent .tt-sec{animation:none;}
+    .turn-timer .tt-bar i{transition:none;}
+  }
   .ai-char-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px;}
   .ai-char-option{background:rgba(5,6,26,.55);border:1.5px solid rgba(216,179,106,.35);border-radius:12px;padding:4px 2px 5px;color:var(--muted);text-align:center;min-height:0;}
   .ai-char-option:hover{border-color:var(--gold);}
@@ -1534,6 +1563,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
     </div>
 
     <div class="statusline" id="statusLine"></div>
+    <div class="turn-timer" id="turnTimer" aria-hidden="true"><span class="tt-label" id="turnTimerLabel"></span><span class="tt-bar"><i id="turnTimerBar"></i></span><span class="tt-sec" id="turnTimerSec"></span></div>
 
     <div class="bomb-banner" id="bombBanner">
       <div class="bt" id="bombText">폭탄 기회!</div>
@@ -1610,6 +1640,13 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <span class="pm-desc">방 코드로 친구와 온라인 플레이, 빈자리는 AI가 채워요</span>
       </button>
     </div>
+    <div class="setup-label">제한 시간</div>
+    <div class="turn-seg" id="setupTurnLimits" role="group" aria-label="제한 시간">
+      <button type="button" data-turn-limit="0">무제한</button>
+      <button type="button" data-turn-limit="30">30초</button>
+      <button type="button" data-turn-limit="60">1분</button>
+    </div>
+    <p class="setup-note">사람 차례마다 시간을 재요. 넘기면 자동으로 패스하고, 패스할 수 없을 때는 추천 패를 자동으로 냅니다. 함께하기에서는 방장이 정한 제한 시간이 모두에게 적용돼요.</p>
     <div id="soloSetup">
     <div class="setup-label">난이도</div>
     <div class="diff-grid">
@@ -1700,6 +1737,11 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <button type="button" data-score-mode="1000">1000점</button>
         <button type="button" data-score-mode="500">500점</button>
         <button type="button" data-score-mode="single">단판</button>
+      </span></div>
+      <div class="score-row"><span>제한 시간</span><span class="seg turn-seg" id="roomTurnLimits">
+        <button type="button" data-turn-limit="0">무제한</button>
+        <button type="button" data-turn-limit="30">30초</button>
+        <button type="button" data-turn-limit="60">1분</button>
       </span></div>
       <div class="btn-row">
         <button class="btn primary" id="roomStartBtn" type="button">게임 시작</button>
@@ -1826,6 +1868,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <li>14장을 받으면 왼쪽 상대·정면 파트너·오른쪽 상대에게 한 장씩 <b>패 교환</b>을 합니다. 파트너는 화면 위쪽 정면, 상대 두 명은 트릭 양옆에 앉아요.</li>
         <li><b>참새(1)</b>를 가진 사람이 선입니다. 선은 아무 족보나 낼 수 있고, 이후에는 <b>같은 족보·같은 장수</b>로 더 높게만 낼 수 있어요.</li>
         <li>패스해도 다음 차례에 다시 낼 수 있습니다. 나머지가 모두 패스하면 마지막에 낸 사람이 트릭의 점수 카드를 가져가고 다음 선이 됩니다.</li>
+        <li><b>제한 시간</b>: 게임 설정에서 무제한·30초·1분 중 고를 수 있어요. 사람 차례가 되면 남은 시간이 표시되고, 시간이 다 되면 자동으로 패스합니다. 선이라서 내야 하거나 소원을 이행해야 해서 패스할 수 없을 때는 추천 패를 자동으로 냅니다. 함께하기에서는 방장이 정한 제한 시간이 모두에게 적용돼요.</li>
       </ul>
       <h3>족보</h3>
       <ul>
@@ -1851,7 +1894,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <li>처음에는 사쿠라와 밋밋한 기본 매트만 보유해요. 다른 캐릭터 7명과 작품별 매트 4종은 상점에서 각각 1000점에 구매할 수 있습니다. 잠긴 캐릭터는 내 프로필로 고를 수 없지만 파트너·상대로는 등장해요.</li>
         <li>완료한 라운드에서 우리 팀 점수가 양수이면 그만큼 보유 점수가 적립돼요. 같은 라운드가 중복 적립되지는 않습니다.</li>
         <li><b>함께하기</b>: 로비에서 방을 만들면 4자 방 코드가 생겨요. 상대는 코드를 입력하거나 초대 링크(#코드)를 열면 바로 방에 들어와 파트너·왼쪽 상대·오른쪽 상대 중 원하는 자리를 골라 앉고, 남는 자리는 AI가 채워 항상 2:2로 플레이합니다(최대 4명). 방장은 대기실에서 AI 자리의 난이도(하수·중수·고수)와 캐릭터·이름을 바꿀 수 있어요. 연결이 끊긴 사람은 AI가 대신 두고, 같은 방 코드로 다시 들어오면 자리를 이어받을 수 있습니다. 방장이 나가면 방이 닫혀요. 함께하기는 공개 중계 서버를 거쳐 연결되므로 방 코드는 함께할 사람에게만 알려주세요.</li>
-        <li>프로필 이름·선택 캐릭터·선택 매트·화면 테마(light/dark, 프로필 설정에서 변경)·보유 점수·구매 내역·전적과 전적 저장 여부는 이 브라우저에 저장돼요. 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 이어지지 않습니다. 전적은 상점·전적 화면에서 초기화할 수 있어요.</li>
+        <li>프로필 이름·선택 캐릭터·선택 매트·화면 테마(light/dark, 프로필 설정에서 변경)·보유 점수·구매 내역·전적과 전적 저장 여부, 제한 시간 선택은 이 브라우저에 저장돼요. 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 이어지지 않습니다. 전적은 상점·전적 화면에서 초기화할 수 있어요.</li>
       </ul>
       <p>문양(♠♥♣♦)은 스트레이트 플러시 폭탄 판정에만 쓰입니다. ‘추천 수’ 버튼은 AI가 고른 수를 선택해 줍니다. ‘프로필’ 안에서 카드를 놓는 플레이 매트(카드캡터 사쿠라·xxxHOLiC·츠바사 크로니클·쵸비츠 — 작품마다 캐릭터와 상징 오브제가 그려져 있어요)를 게임 중에도 바꿀 수 있고, 파트너와 상대 캐릭터들은 상황에 따라 말풍선으로 대사를 합니다. 용·봉황·개·참새·스트레이트·폭탄을 내면 낸 캐릭터의 얼굴과 패 이름이 컷인으로 크게 뜨고, 캐릭터마다 다른 연출이 테이블 전체에 펼쳐집니다. 사쿠라는 벚꽃잎 소용돌이와 마법진, 샤오랑은 내리꽂히는 번개와 부적, 쿠로가네는 화면을 가로지르는 검격, 파이는 흩날리는 깃털, 치이는 통통 튀는 하트, 히카루는 솟구치는 불꽃, 와타누키는 피어오르는 연기, 유코는 날아오르는 나비로 연출돼요. 폭탄과 용은 특히 크게 터집니다.</p>
     </div>
@@ -2012,7 +2055,7 @@ function defaultRecords(){
 }
 function defaultSave(){
   return {version:1,profile:{name:"사쿠라",char:"f1"},selectedMat:"basic",theme:"dark",
-    wallet:0,ownedChars:["f1"],ownedMats:["basic"],saveRecords:true,
+    wallet:0,ownedChars:["f1"],ownedMats:["basic"],saveRecords:true,turnLimit:0,
     records:defaultRecords(),processedRounds:[]};
 }
 function cleanOwned(list,validIds,requiredId){
@@ -2041,6 +2084,7 @@ function sanitizeSave(raw){
   s.selectedMat=(MATS.some(function(m){return m.id===raw.selectedMat;})&&s.ownedMats.indexOf(raw.selectedMat)>=0)?raw.selectedMat:"basic";
   s.theme=normalizeTheme(raw.theme);
   s.saveRecords=raw.saveRecords!==false;
+  s.turnLimit=normalizeTurnLimit(raw.turnLimit);
   var rr=(raw.records&&typeof raw.records==="object")?raw.records:{};
   var rec=defaultRecords();
   ["rounds","roundWins","roundLosses","roundDraws","games","gameWins","gameLosses","gameDraws","tichuDeclared","tichuSuccess"]
@@ -2067,7 +2111,12 @@ function loadSaveState(){
     return defaultSave();
   }
 }
+function normalizeTurnLimit(v){ v=+v; return (v===30||v===60)?v:0; }
+function turnLimitLabel(v){ v=normalizeTurnLimit(v); return v===30?"30초":v===60?"1분":"무제한"; }
+var lastTurnLimit=0, pendingTurnLimit=0;
 var saveState=loadSaveState();
+lastTurnLimit=normalizeTurnLimit(saveState.turnLimit);
+pendingTurnLimit=lastTurnLimit;
 profile={name:saveState.profile.name,char:saveState.profile.char};
 currentMat=saveState.selectedMat;
 currentTheme=normalizeTheme(saveState.theme);
@@ -2080,6 +2129,7 @@ function persistSave(){
   saveState.profile={name:profile.name,char:profile.char};
   saveState.selectedMat=currentMat;
   saveState.theme=currentTheme;
+  saveState.turnLimit=normalizeTurnLimit(lastTurnLimit);
   try{
     window.localStorage.setItem(SAVE_KEY,JSON.stringify(saveState));
     saveStorageOk=true;
@@ -3310,15 +3360,18 @@ var lastMode="1000", setupResolver=null, pendingDifficulty="normal";
 function modeTarget(mode){return MODES[mode]?MODES[mode].target:1000;}
 function modeLabel(mode){return MODES[mode]?MODES[mode].label:MODES["1000"].label;}
 function freshTrick(){return {plays:[],cards:[],combo:null,winner:null,passes:0};}
-function newGame(allAI,mode,difficulty){
+function newGame(allAI,mode,difficulty,turnLimit){
   var gen=G?G.gen+1:1;
   var chosenMode=MODES[mode]?mode:((G&&G.mode)||lastMode);
   lastMode=chosenMode;
   var chosenDifficulty=DIFFS[difficulty]?difficulty:((G&&G.difficulty)||lastDifficulty);
   lastDifficulty=chosenDifficulty;
+  var chosenTurnLimit=turnLimit!==undefined?normalizeTurnLimit(turnLimit):
+    ((typeof MP!=="undefined"&&MP.role==="host")?normalizeTurnLimit(MP.turnLimit):lastTurnLimit);
+  clearTurnClock(); clearGuestTurnClock();
   G={
     gen:gen, allAI:!!allAI, speed:(G&&G.speed)||"normal",
-    mode:chosenMode, difficulty:chosenDifficulty, targetScore:modeTarget(chosenMode),
+    mode:chosenMode, difficulty:chosenDifficulty, turnLimit:chosenTurnLimit, targetScore:modeTarget(chosenMode),
     scores:[0,0], round:1, history:[], lastRoundText:"아직 끝난 라운드가 없어요",
     phase:"init", hands:[[],[],[],[]], captured:[[],[],[],[]],
     declared:[null,null,null,null], finishOrder:[], wish:null,
@@ -3380,6 +3433,10 @@ function chooseSetup(allowCancel){
     var dopts=document.querySelectorAll(".diff-option");
     for(var j=0;j<dopts.length;j++)
       dopts[j].classList.toggle("selected",dopts[j].dataset.difficulty===pendingDifficulty);
+    pendingTurnLimit=lastTurnLimit;
+    var topts=document.querySelectorAll("#setupTurnLimits button");
+    for(var k=0;k<topts.length;k++)
+      topts[k].classList.toggle("selected",+topts[k].dataset.turnLimit===pendingTurnLimit);
     $("modeCancelBtn").style.display=allowCancel?"":"none";
     $("modeModal").classList.add("show");
   });
@@ -3387,7 +3444,8 @@ function chooseSetup(allowCancel){
 async function startGame(allAI,mode,opts){
   if(typeof MP!=="undefined"&&MP.role&&!allAI) return;
   if(allAI){
-    var genAI=newGame(true,mode||"1000",(opts&&opts.difficulty)||lastDifficulty);
+    var genAI=newGame(true,mode||"1000",(opts&&opts.difficulty)||lastDifficulty,
+      (opts&&opts.turnLimit!==undefined)?opts.turnLimit:lastTurnLimit);
     render();
     await startRound(genAI);
     return;
@@ -3395,7 +3453,7 @@ async function startGame(allAI,mode,opts){
   if(!mode){
     var first=!G;
     if(first){
-      newGame(false,lastMode,lastDifficulty);
+      newGame(false,lastMode,lastDifficulty,lastTurnLimit);
       G.phase="mode";
       setStatus("난이도와 점수 방식을 골라주세요","하수 · 중수 · 고수 중 하나를 고른 뒤 점수 방식을 누르면 바로 시작합니다.");
       render();
@@ -3405,19 +3463,20 @@ async function startGame(allAI,mode,opts){
     var setup=await chooseSetup(allowCancel);
     if(!setup) return; /* 취소: 진행 중인 게임 계속 */
     mode=setup.mode;
-    lastMode=mode; lastDifficulty=setup.difficulty;
+    lastMode=mode; lastDifficulty=setup.difficulty; lastTurnLimit=setup.turnLimit;
     if(first){
-      G.mode=mode; G.difficulty=setup.difficulty; G.targetScore=modeTarget(mode);
+      G.mode=mode; G.difficulty=setup.difficulty; G.turnLimit=setup.turnLimit; G.targetScore=modeTarget(mode);
       render();
       await startRound(G.gen);
       return;
     }
-    var genSetup=newGame(false,mode,setup.difficulty);
+    var genSetup=newGame(false,mode,setup.difficulty,setup.turnLimit);
     render();
     await startRound(genSetup);
     return;
   }
-  var gen=newGame(false,mode,(opts&&opts.difficulty)||lastDifficulty);
+  var gen=newGame(false,mode,(opts&&opts.difficulty)||lastDifficulty,
+    (opts&&opts.turnLimit!==undefined)?opts.turnLimit:lastTurnLimit);
   render();
   await startRound(gen);
 }
@@ -3610,6 +3669,7 @@ async function playLoop(gen){
       },24000);
       var turnPromise=waitHuman(p,"turn",function(){ return aiTurnAction(p); });
       render();
+      startTurnClock(p,gen);
       action=await turnPromise;
       if(idleTimer) clearTimeout(idleTimer);
       if(gen!==G.gen) return;
@@ -4591,7 +4651,8 @@ function render(){
   $("scoreUsSub").textContent="이번 라운드 획득 "+capUs+"점";
   $("scoreThemSub").textContent="이번 라운드 획득 "+capThem+"점";
   $("roundLabel").innerHTML="<b>"+G.round+"라운드</b> · "+(G.mode==="single"?"단판 승부":"목표 "+G.targetScore+"점")+" · "+
-    ((typeof MP!=="undefined"&&MP.role)?"함께하기":difficultyLabel(G.difficulty));
+    ((typeof MP!=="undefined"&&MP.role)?"함께하기":difficultyLabel(G.difficulty))+
+    (G.turnLimit?" · 제한 "+turnLimitLabel(G.turnLimit):"");
   $("lastRoundLabel").textContent=G.lastRoundText;
   $("speedBtn").textContent="속도: "+(G.speed==="fast"?"빠름":"보통");
   [1,2,3].forEach(renderPlayer);
@@ -4614,6 +4675,8 @@ function render(){
   }
   $("wishLine").textContent=G.wish!=null?"✦ 참새 소원: "+rankLabel(G.wish)+" — 낼 수 있으면 반드시 포함":"";
   $("statusLine").innerHTML="<span class='status-main'>"+escapeHtml(G.status)+"</span>"+(G.statusSub?"<span class='sub'>"+escapeHtml(G.statusSub)+"</span>":"");
+  var tt=$("turnTimer");
+  if(tt) tt.classList.toggle("slot",!!(G.turnLimit&&G.phase==="play"));
   /* 손패 */
   var handEl=$("hand"); handEl.innerHTML="";
   var assignTag={};
@@ -4729,7 +4792,8 @@ function resolveUserPlay(combo,wish){
 var MP={
   role:null, code:null, guests:{},
   seats:null, viewSeats:null, mySeat:null, clientId:null,
-  started:false, scoreMode:"1000", waiters:{}, promptState:null,
+  started:false, scoreMode:"1000", turnLimit:0, turnClock:null, guestTurnClock:null,
+  waiters:{}, promptState:null,
   pendingBombs:[false,false,false,false], receivedIds:{},
   lastEffect:null, effectSeq:0, snapshotSeq:0, broadcastTimer:null,
   heartbeatTimer:null, heartbeatTick:0, lastPong:0, lastHostSeen:0,
@@ -5314,6 +5378,7 @@ async function createRoom(){
   MP.clientId=genClientId(); MP.role="host"; MP.started=false;
   MP.hostId=MP.clientId; MP.admitted=true; MP.mqttReady=false;
   MP.scoreMode=MODES[lastMode]?lastMode:"1000";
+  MP.turnLimit=lastTurnLimit;
   MP.seats=defaultAiSeats(); MP.guests={}; MP.signalStatus="중계 서버에 연결 중이에요…";
   setTogetherError("");
   placeholderGame();
@@ -5468,6 +5533,7 @@ function leaveRoom(showLobby){
   MP.role=null; MP.code=null; MP.clientId=null; MP.connId=null;
   MP.guests={}; MP.seats=null; MP.viewSeats=null; MP.mySeat=null;
   MP.started=false; MP.waiters={}; MP.promptState=null;
+  clearTurnClock(); clearGuestTurnClock(); MP.turnLimit=lastTurnLimit;
   MP.pendingBombs=[false,false,false,false]; MP.receivedIds={};
   MP.lastEffect=null; MP.bombWindowState=null; MP.editorSeat=null;
   MP.connecting=false; MP.gotRoomState=false; MP.admitted=false;
@@ -5714,6 +5780,108 @@ function disconnectSeatPrompts(seat){
   setPendingBomb(seat,false);
 }
 
+/* ---------- 차례 제한 시간 ----------
+   설정에서 고른 제한 시간(무제한/30초/1분)을 사람 차례마다 잰다.
+   방장(혼자하기 포함)이 타이머를 관리하고 시간 초과 행동까지 확정해
+   스냅샷으로 전원에게 반영한다. 게스트는 남은 시간 표시만 동기화한다. */
+function paintTurnTimer(label,remainingMs,totalMs){
+  var el=$("turnTimer"); if(!el) return;
+  el.classList.add("slot","active");
+  el.classList.toggle("urgent",remainingMs<=10000);
+  $("turnTimerLabel").textContent=label;
+  $("turnTimerSec").textContent=Math.ceil(Math.max(0,remainingMs)/1000)+"초";
+  $("turnTimerBar").style.width=
+    (totalMs>0?Math.max(0,Math.min(100,remainingMs/totalMs*100)):0)+"%";
+}
+function hideTurnTimer(){
+  var el=$("turnTimer"); if(!el) return;
+  el.classList.remove("active","urgent");
+}
+function timeoutTurnAction(seat){
+  var forced=wishForcedMoves(G.hands[seat],G.trick.combo,G.wish);
+  if(G.trick.combo&&!forced) return {type:"pass"};
+  var move=aiChooseMove(G,seat);
+  if(!move){
+    var moves=forced||legalMoves(G.hands[seat],G.trick.combo);
+    var nonBomb=moves.filter(function(m){ return !m.bomb; });
+    if(nonBomb.length) moves=nonBomb;
+    if(moves.length) move=cheapestMove(G,seat,moves);
+  }
+  if(!move) return {type:"pass"};
+  var wishChoice=null;
+  if(move.cards.some(function(c){ return c.special==="mahjong"; }))
+    wishChoice=aiWish(G,seat);
+  return {type:"play",combo:move,wish:wishChoice};
+}
+function startTurnClock(seat,gen){
+  if(!G||G.allAI||!G.turnLimit) return;
+  clearTurnClock();
+  var total=G.turnLimit*1000;
+  var clock={seat:seat,gen:gen,total:total,deadline:Date.now()+total,timer:null,ui:null};
+  MP.turnClock=clock;
+  var paint=function(){
+    if(MP.turnClock!==clock) return;
+    paintTurnTimer(seat===0?"내 차례":NAMES[seat]+" 차례",
+      clock.deadline-Date.now(),total);
+  };
+  paint();
+  clock.ui=setInterval(paint,120);
+  clock.timer=setTimeout(function(){
+    if(MP.turnClock!==clock) return;
+    MP.turnClock=null;
+    if(clock.ui) clearInterval(clock.ui);
+    hideTurnTimer();
+    if(!G||gen!==G.gen||G.phase!=="play") return;
+    if(!MP.waiters[seat+":turn"]) return;
+    var action=timeoutTurnAction(seat);
+    log(NAMES[seat]+" 시간 초과 — "+
+      (action.type==="pass"?"자동으로 패스해요.":"패스할 수 없어 추천 패를 자동으로 냅니다."),
+      teamOf(seat)===0?"l-us":"l-them");
+    if(seat===0){
+      G.selected={};
+      if(G.wishResolver){ var wf=G.wishResolver; G.wishResolver=null; wf(null); }
+      $("wishModal").classList.remove("show");
+      mpToast(action.type==="pass"?"시간 초과! 자동으로 패스했어요.":
+        "시간 초과! 추천 패를 자동으로 냈어요.");
+    }
+    resolveWaiter(seat,"turn",action);
+  },total);
+  if(MP.role==="host") broadcastSnapshotSoon();
+}
+function clearTurnClock(){
+  if(typeof MP==="undefined"||!MP||!MP.turnClock) return;
+  if(MP.turnClock.timer) clearTimeout(MP.turnClock.timer);
+  if(MP.turnClock.ui) clearInterval(MP.turnClock.ui);
+  MP.turnClock=null;
+  hideTurnTimer();
+}
+function syncGuestTurnClock(prompt,localSeat){
+  if(!prompt||prompt.kind!=="turn"||prompt.turnMs==null||localSeat==null){
+    clearGuestTurnClock();
+    return;
+  }
+  var deadline=Date.now()+prompt.turnMs;
+  var cur=MP.guestTurnClock;
+  if(cur&&cur.seat===localSeat&&Math.abs(cur.deadline-deadline)<1500) return;
+  clearGuestTurnClock();
+  var clock={seat:localSeat,total:prompt.turnTotalMs||prompt.turnMs,deadline:deadline,ui:null};
+  MP.guestTurnClock=clock;
+  var paint=function(){
+    if(MP.guestTurnClock!==clock) return;
+    var remaining=clock.deadline-Date.now();
+    paintTurnTimer(localSeat===0?"내 차례":NAMES[localSeat]+" 차례",remaining,clock.total);
+    if(remaining<=0&&clock.ui){ clearInterval(clock.ui); clock.ui=null; }
+  };
+  paint();
+  clock.ui=setInterval(paint,120);
+}
+function clearGuestTurnClock(){
+  if(typeof MP==="undefined"||!MP||!MP.guestTurnClock) return;
+  if(MP.guestTurnClock.ui) clearInterval(MP.guestTurnClock.ui);
+  MP.guestTurnClock=null;
+  hideTurnTimer();
+}
+
 /* ---------- 입력 대기(프롬프트) ---------- */
 function waitHuman(seat,kind,fallback){
   if(!MP.promptState||MP.promptState.kind!==kind||
@@ -5737,6 +5905,7 @@ function waitHuman(seat,kind,fallback){
 function resolveWaiter(seat,kind,value){
   var key=seat+":"+kind, waiter=MP.waiters[key];
   if(!waiter) return false;
+  if(kind==="turn") clearTurnClock();
   delete MP.waiters[key];
   if(MP.promptState&&MP.promptState.kind===kind){
     delete MP.promptState.waiting[seat];
@@ -5950,7 +6119,7 @@ function seatsPayload(){
   });
 }
 function buildRoomState(guest){
-  return {t:"room",code:MP.code,started:MP.started,scoreMode:MP.scoreMode,
+  return {t:"room",code:MP.code,started:MP.started,scoreMode:MP.scoreMode,turnLimit:MP.turnLimit,
     hostId:MP.clientId,hostConnId:MP.connId,
     seats:seatsPayload(),yourSeat:guest?guest.seat:null};
 }
@@ -5974,6 +6143,11 @@ function promptPayload(){
     answered:Object.keys(MP.promptState.answered).map(Number)};
   if(MP.bombWindowState)
     payload.bombWindowMs=Math.max(0,MP.bombWindowState.deadline-Date.now());
+  if(MP.turnClock&&MP.promptState.kind==="turn"){
+    payload.turnSeat=MP.turnClock.seat;
+    payload.turnMs=Math.max(0,MP.turnClock.deadline-Date.now());
+    payload.turnTotalMs=MP.turnClock.total;
+  }
   return payload;
 }
 function buildSnapshot(forSeat){
@@ -5991,7 +6165,7 @@ function buildSnapshot(forSeat){
       lines:r.lines,quotes:r.quotes||[]};
   }
   return {t:"snapshot",seq:++MP.snapshotSeq,gen:G.gen,roundUid:G.roundUid,
-    code:MP.code,started:MP.started,scoreMode:MP.scoreMode,
+    code:MP.code,started:MP.started,scoreMode:MP.scoreMode,turnLimit:G.turnLimit,
     phase:G.phase,round:G.round,mode:G.mode,targetScore:G.targetScore,
     speed:G.speed,scores:G.scores.slice(),current:G.current,wish:G.wish,
     declared:G.declared.slice(),finishOrder:G.finishOrder.slice(),
@@ -6097,6 +6271,7 @@ function applyRoomState(msg,opts){
   MP.code=msg.code||MP.code;
   MP.started=!!msg.started;
   MP.scoreMode=msg.scoreMode||MP.scoreMode;
+  MP.turnLimit=normalizeTurnLimit(msg.turnLimit);
   if(msg.hostConnId) MP.hostConnId=msg.hostConnId;
   if(!retained) MP.mySeat=(msg.yourSeat==null?null:+msg.yourSeat);
   var viewSeat=MP.mySeat==null?0:MP.mySeat;
@@ -6123,6 +6298,7 @@ function applySnapshot(msg){
   MP.guestState="connected";
   MP.mySeat=+msg.yourSeat; MP.code=msg.code||MP.code;
   MP.scoreMode=msg.scoreMode||MP.scoreMode;
+  MP.turnLimit=normalizeTurnLimit(msg.turnLimit);
   var mySeat=MP.mySeat;
   function localOf(p){ return p==null?null:(p-mySeat+4)%4; }
   function rotateArr(arr){
@@ -6147,7 +6323,7 @@ function applySnapshot(msg){
       userTurnResolver:null,grandResolver:null,exchangeResolver:null,
       wishResolver:null,dragonResolver:null,bombWindowResolver:null,
       gameOver:false,roundResult:null,winnerTeam:null,draw:false,
-      mode:msg.mode,difficulty:"normal",targetScore:msg.targetScore,
+      mode:msg.mode,difficulty:"normal",turnLimit:normalizeTurnLimit(msg.turnLimit),targetScore:msg.targetScore,
       speed:msg.speed||"normal",lastRoundText:"",roundUid:msg.roundUid};
     MP.shownRoundUid=null;
   }
@@ -6160,6 +6336,7 @@ function applySnapshot(msg){
   }
   G.roundUid=msg.roundUid;
   G.phase=msg.phase; G.round=msg.round; G.mode=msg.mode;
+  G.turnLimit=normalizeTurnLimit(msg.turnLimit);
   G.targetScore=msg.targetScore; G.speed=msg.speed||"normal";
   G.scores=swapPts(msg.scores);
   G.current=localOf(msg.current);
@@ -6281,6 +6458,12 @@ function applySnapshot(msg){
   /* 폭탄 창 */
   if(promptForMe&&prompt.kind==="bombWindow") showGuestBombWindow(prompt.bombWindowMs);
   else hideGuestBombWindow();
+  /* 차례 제한 시간 표시 동기화 (행동 확정은 방장이 한다) */
+  syncGuestTurnClock(prompt,
+    (prompt&&prompt.turnSeat!=null)?localOf(prompt.turnSeat):null);
+  /* 시간 초과로 차례가 넘어갔으면 소원 선택 창도 닫는다 */
+  if(!(promptForMe&&prompt.kind==="turn"))
+    $("wishModal").classList.remove("show");
   /* 용 양도 */
   if(promptForMe&&prompt.kind==="dragon") showGuestDragonChoices();
   else $("dragonModal").classList.remove("show");
@@ -6551,6 +6734,12 @@ function renderRoom(){
       scoreBtns[i].dataset.scoreMode===MP.scoreMode);
     scoreBtns[i].disabled=!(MP.role==="host"&&!MP.started);
   }
+  var turnBtns=document.querySelectorAll("#roomTurnLimits button");
+  for(var ti2=0;ti2<turnBtns.length;ti2++){
+    turnBtns[ti2].classList.toggle("selected",
+      +turnBtns[ti2].dataset.turnLimit===normalizeTurnLimit(MP.turnLimit));
+    turnBtns[ti2].disabled=!(MP.role==="host"&&!MP.started);
+  }
   var startBtn=$("roomStartBtn");
   if(MP.role==="host"){
     startBtn.style.display=MP.started?"none":"";
@@ -6570,7 +6759,7 @@ function startMpGame(){
   MP.started=true;
   MP.editorSeat=null;
   $("roomModal").classList.remove("show");
-  var gen=newGame(false,MP.scoreMode,representativeDifficulty());
+  var gen=newGame(false,MP.scoreMode,representativeDifficulty(),MP.turnLimit);
   syncNamesFromSeats();
   render();
   broadcastRoom();
@@ -6586,6 +6775,7 @@ function returnToWaitingRoom(){
     resolveWaiter(waiter.seat,waiter.kind,value);
   });
   if(MP.bombWindowState) finishBombWindow(null);
+  clearTurnClock();
   MP.started=false;
   MP.pendingBombs=[false,false,false,false];
   MP.receivedIds={}; MP.lastEffect=null; MP.promptState=null;
@@ -6652,6 +6842,14 @@ function wireMpEvents(){
     lastMode=MP.scoreMode;
     broadcastRoom();
   });
+  $("roomTurnLimits").addEventListener("click",function(ev){
+    var btn=ev.target.closest("button[data-turn-limit]");
+    if(!btn||btn.disabled||MP.role!=="host"||MP.started) return;
+    MP.turnLimit=normalizeTurnLimit(btn.dataset.turnLimit);
+    lastTurnLimit=MP.turnLimit;
+    persistSave();
+    broadcastRoom();
+  });
   $("roomSeats").addEventListener("click",function(ev){
     var btn=ev.target.closest("button[data-room-action]");
     if(!btn) return;
@@ -6710,11 +6908,21 @@ function wireEvents(){
         diffOpts[j].classList.toggle("selected",diffOpts[j].dataset.difficulty===pendingDifficulty);
     };
   }
+  var turnOpts=document.querySelectorAll("#setupTurnLimits button");
+  for(var ti=0;ti<turnOpts.length;ti++){
+    turnOpts[ti].onclick=function(){
+      pendingTurnLimit=normalizeTurnLimit(this.dataset.turnLimit);
+      lastTurnLimit=pendingTurnLimit;
+      persistSave();
+      for(var j=0;j<turnOpts.length;j++)
+        turnOpts[j].classList.toggle("selected",+turnOpts[j].dataset.turnLimit===pendingTurnLimit);
+    };
+  }
   var modeOpts=document.querySelectorAll(".mode-option[data-mode]");
   for(var mi=0;mi<modeOpts.length;mi++){
     modeOpts[mi].onclick=function(){
       $("modeModal").classList.remove("show");
-      if(setupResolver){var f=setupResolver;setupResolver=null;f({mode:this.dataset.mode,difficulty:pendingDifficulty});}
+      if(setupResolver){var f=setupResolver;setupResolver=null;f({mode:this.dataset.mode,difficulty:pendingDifficulty,turnLimit:pendingTurnLimit});}
     };
   }
   $("modeCancelBtn").onclick=function(){
@@ -7324,7 +7532,7 @@ window.TICHU_TEST={
   state:function(){return G;},
   mp:function(){
     return {role:MP.role,code:MP.code,mySeat:MP.mySeat,started:MP.started,
-      scoreMode:MP.scoreMode,brokerIndex:MP.brokerIndex,
+      scoreMode:MP.scoreMode,turnLimit:MP.turnLimit,brokerIndex:MP.brokerIndex,
       mqttConnected:MP.mqttConnected,admitted:MP.admitted,hostId:MP.hostId,
       seats:MP.role==="host"&&MP.seats?seatsPayload():
         MP.roomSeatsCanonical||null,
