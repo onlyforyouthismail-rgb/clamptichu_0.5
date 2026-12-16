@@ -1761,7 +1761,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
       <div class="profile-name-wrap">
         <label for="profileNameInput">이름</label>
         <input id="profileNameInput" type="text" maxlength="12" placeholder="이름을 입력하세요" autocomplete="off">
-        <div class="profile-hint">캐릭터를 고르면 그 캐릭터 이름이 자동으로 입력돼요. 원하는 이름으로 바꿀 수도 있습니다. 파트너와 상대 두 명도 내 캐릭터와 겹치지 않는 캐릭터로 자동 배정돼요. 처음에는 사쿠라만 내 캐릭터로 고를 수 있고, 다른 캐릭터는 상점에서 1000점에 구매해야 해요(잠긴 캐릭터도 파트너·상대로는 등장합니다). 이름·캐릭터·매트·테마 선택은 이 브라우저에 저장돼요. 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 이어지지 않습니다.</div>
+        <div class="profile-hint">캐릭터를 고르면 그 캐릭터 이름이 자동으로 입력돼요. 원하는 이름으로 바꿀 수도 있습니다. 파트너와 상대 두 명도 내 캐릭터와 겹치지 않는 캐릭터로 자동 배정돼요. 모든 캐릭터를 처음부터 자유롭게 고를 수 있어요. 이름·캐릭터·매트·테마 선택은 이 브라우저에 저장돼요. 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 이어지지 않습니다.</div>
       </div>
     </div>
     <div class="char-group-title">화면 테마</div>
@@ -1783,7 +1783,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
     <div class="char-group-title">여자 캐릭터</div>
     <div class="char-grid" id="femaleGrid"></div>
     <div class="char-group-title">플레이 매트</div>
-    <p class="profile-mat-hint">보유한 매트를 고르고 ‘적용하기’를 누르면 게임 중에도 바로 바뀝니다. 처음에는 기본 매트만 보유하고, 작품별 매트는 상점에서 각각 1000점에 구매하면 선택할 수 있어요.</p>
+    <p class="profile-mat-hint">매트를 고르고 ‘적용하기’를 누르면 게임 중에도 바로 바뀝니다. 모든 매트를 처음부터 자유롭게 선택할 수 있어요.</p>
     <div class="mat-grid" id="matGrid"></div>
     <div class="row">
       <button class="btn" id="profileCancelBtn" type="button">취소</button>
@@ -1802,9 +1802,9 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
       <span class="wallet-how">완료한 라운드에서 우리 팀이 얻은 점수가 양수이면 그만큼 적립돼요. 0점 이하인 라운드는 적립되지 않고, 같은 라운드가 두 번 적립되지는 않습니다.</span>
     </div>
     <div class="shop-message" id="shopMessage" aria-live="polite"></div>
-    <div class="shop-section-title">캐릭터 · 각 1000점</div>
+    <div class="shop-section-title">캐릭터</div>
     <div class="shop-grid" id="shopCharGrid"></div>
-    <div class="shop-section-title">플레이 매트 · 각 1000점</div>
+    <div class="shop-section-title">플레이 매트</div>
     <div class="shop-grid mats" id="shopMatGrid"></div>
     <div class="shop-section-title">전적</div>
     <div id="recordSummary"></div>
@@ -1891,7 +1891,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
       </ul>
       <h3>상점과 전적</h3>
       <ul>
-        <li>처음에는 사쿠라와 밋밋한 기본 매트만 보유해요. 다른 캐릭터 7명과 작품별 매트 4종은 상점에서 각각 1000점에 구매할 수 있습니다. 잠긴 캐릭터는 내 프로필로 고를 수 없지만 파트너·상대로는 등장해요.</li>
+        <li>캐릭터 8명과 플레이 매트 5종은 처음부터 모두 자유롭게 선택할 수 있어요.</li>
         <li>완료한 라운드에서 우리 팀 점수가 양수이면 그만큼 보유 점수가 적립돼요. 같은 라운드가 중복 적립되지는 않습니다.</li>
         <li><b>함께하기</b>: 로비에서 방을 만들면 4자 방 코드가 생겨요. 상대는 코드를 입력하거나 초대 링크(#코드)를 열면 바로 방에 들어와 파트너·왼쪽 상대·오른쪽 상대 중 원하는 자리를 골라 앉고, 남는 자리는 AI가 채워 항상 2:2로 플레이합니다(최대 4명). 방장은 대기실에서 AI 자리의 난이도(하수·중수·고수)와 캐릭터·이름을 바꿀 수 있어요. 연결이 끊긴 사람은 AI가 대신 두고, 같은 방 코드로 다시 들어오면 자리를 이어받을 수 있습니다. 방장이 나가면 방이 닫혀요. 함께하기는 공개 중계 서버를 거쳐 연결되므로 방 코드는 함께할 사람에게만 알려주세요.</li>
         <li>프로필 이름·선택 캐릭터·선택 매트·화면 테마(light/dark, 프로필 설정에서 변경)·보유 점수·구매 내역·전적과 전적 저장 여부, 제한 시간 선택은 이 브라우저에 저장돼요. 브라우저 데이터를 지우거나 다른 기기·브라우저를 쓰면 이어지지 않습니다. 전적은 상점·전적 화면에서 초기화할 수 있어요.</li>
@@ -2042,7 +2042,6 @@ function applyTheme(theme){
 /* ================= 상점 · 전적 저장 (이 브라우저의 localStorage) =================
    방문자마다 자기 브라우저에 따로 저장된다. 브라우저 데이터를 지우거나
    다른 기기·브라우저를 쓰면 이어지지 않는다. */
-var SHOP_PRICE=1000;
 var SAVE_KEY="ticyu-geim-save-v1";
 var saveStorageOk=true;
 var shopMessage="";
@@ -2077,11 +2076,11 @@ function sanitizeSave(raw){
   s.ownedMats=cleanOwned(raw.ownedMats,MATS.map(function(m){return m.id;}).concat(["rayearth"]),"basic");
   s.wallet=Math.min(cleanCount(raw.wallet),999999999);
   var rp=(raw.profile&&typeof raw.profile==="object")?raw.profile:{};
-  var charId=s.ownedChars.indexOf(rp.char)>=0?rp.char:"f1";
+  var charId=CHARACTERS.some(function(c){return c.id===rp.char;})?rp.char:"f1";
   var name=typeof rp.name==="string"?rp.name.replace(/[<>&"'`]/g,"").trim().slice(0,12):"";
   s.profile={name:name||charById(charId).label,char:charId};
   /* 선택 매트는 지금 게임에 있는 매트만 허용한다(레이어스를 쓰던 경우 기본 매트로) */
-  s.selectedMat=(MATS.some(function(m){return m.id===raw.selectedMat;})&&s.ownedMats.indexOf(raw.selectedMat)>=0)?raw.selectedMat:"basic";
+  s.selectedMat=MATS.some(function(m){return m.id===raw.selectedMat;})?raw.selectedMat:"basic";
   s.theme=normalizeTheme(raw.theme);
   s.saveRecords=raw.saveRecords!==false;
   s.turnLimit=normalizeTurnLimit(raw.turnLimit);
@@ -2123,8 +2122,8 @@ currentTheme=normalizeTheme(saveState.theme);
 applyTheme(currentTheme);
 playerChars[0]=profile.char;
 NAMES[0]=profile.name;
-function isCharOwned(id){ return saveState.ownedChars.indexOf(id)>=0; }
-function isMatOwned(id){ return saveState.ownedMats.indexOf(id)>=0; }
+function isCharOwned(id){ return CHARACTERS.some(function(c){return c.id===id;}); }
+function isMatOwned(id){ return MATS.some(function(m){return m.id===id;}); }
 function persistSave(){
   saveState.profile={name:profile.name,char:profile.char};
   saveState.selectedMat=currentMat;
@@ -2165,9 +2164,9 @@ function refreshOwnershipUi(){
     var cid=charOpts[i].dataset.char, cOwned=isCharOwned(cid);
     charOpts[i].classList.toggle("locked",!cOwned);
     var cState=charOpts[i].querySelector(".own-state");
-    if(cState) cState.textContent=cOwned?(profile.char===cid?"보유 중 · 선택 중":"보유 중"):"잠김 · "+SHOP_PRICE+"점";
+    if(cState) cState.textContent=cOwned?(profile.char===cid?"보유 중 · 선택 중":"보유 중") :"선택 가능";
     var cBadge=charOpts[i].querySelector(".lock-badge");
-    if(cBadge) cBadge.textContent="잠김";
+    if(cBadge) cBadge.textContent="";
   }
   var matOpts=document.querySelectorAll(".mat-option");
   var selMat=profileDraft?profileDraft.mat:currentMat;
@@ -2176,9 +2175,9 @@ function refreshOwnershipUi(){
     matOpts[j].classList.toggle("locked",!mOwned);
     matOpts[j].classList.toggle("selected",mid===selMat);
     var mState=matOpts[j].querySelector(".own-state");
-    if(mState) mState.textContent=mOwned?(currentMat===mid?"보유 중 · 사용 중":selMat===mid?"보유 중 · 선택 중":"보유 중"):"잠김 · "+SHOP_PRICE+"점";
+    if(mState) mState.textContent=mOwned?(currentMat===mid?"보유 중 · 사용 중":selMat===mid?"보유 중 · 선택 중":"보유 중") :"선택 가능";
     var mBadge=matOpts[j].querySelector(".lock-badge");
-    if(mBadge) mBadge.textContent="잠김 · "+SHOP_PRICE+"점";
+    if(mBadge) mBadge.textContent="";
   }
 }
 function applyMat(id){
@@ -2216,14 +2215,12 @@ function renderShop(){
       var owned=isCharOwned(c.id), selected=profile.char===c.id;
       var btn;
       if(selected) btn="<button class='btn' type='button' disabled>선택 중</button>";
-      else if(owned) btn="<button class='btn' type='button' data-shop-action='select-char' data-id='"+c.id+"'>프로필로 선택</button>";
-      else if(saveState.wallet>=SHOP_PRICE) btn="<button class='btn gold' type='button' data-shop-action='buy-char' data-id='"+c.id+"'>"+SHOP_PRICE+"점 구매</button>";
-      else btn="<button class='btn' type='button' disabled>"+SHOP_PRICE+"점 필요</button>";
+      else btn="<button class='btn' type='button' data-shop-action='select-char' data-id='"+c.id+"'>프로필로 선택</button>";
       return "<div class='shop-item"+(owned?"":" locked")+(selected?" selected":"")+"'>"+
         "<div class='shop-face' style='"+charBgStyle(c)+"'></div>"+
         "<span class='shop-name'>"+escapeHtml(c.label)+"</span>"+
         "<span class='shop-sub'>"+escapeHtml(c.series)+"</span>"+
-        "<span class='own-state'>"+(selected?"보유 중 · 선택 중":owned?"보유 중":"잠김")+"</span>"+btn+"</div>";
+        "<span class='own-state'>"+(selected?"보유 중 · 선택 중":owned?"보유 중":"선택 가능")+"</span>"+btn+"</div>";
     }).join("");
   }
   var matGrid=document.getElementById("shopMatGrid");
@@ -2232,14 +2229,12 @@ function renderShop(){
       var owned=isMatOwned(m.id), selected=currentMat===m.id;
       var btn;
       if(selected) btn="<button class='btn' type='button' disabled>사용 중</button>";
-      else if(owned) btn="<button class='btn' type='button' data-shop-action='select-mat' data-id='"+m.id+"'>적용하기</button>";
-      else if(saveState.wallet>=SHOP_PRICE) btn="<button class='btn gold' type='button' data-shop-action='buy-mat' data-id='"+m.id+"'>"+SHOP_PRICE+"점 구매</button>";
-      else btn="<button class='btn' type='button' disabled>"+SHOP_PRICE+"점 필요</button>";
+      else btn="<button class='btn' type='button' data-shop-action='select-mat' data-id='"+m.id+"'>적용하기</button>";
       return "<div class='shop-item"+(owned?"":" locked")+(selected?" selected":"")+"'>"+
         "<span class='mat-thumb' style='background-image:"+matThumbBg(m)+"'></span>"+
         "<span class='shop-name'>"+escapeHtml(m.label)+"</span>"+
         "<span class='shop-sub'>"+escapeHtml(m.desc)+"</span>"+
-        "<span class='own-state'>"+(selected?"보유 중 · 사용 중":owned?"보유 중":"잠김")+"</span>"+btn+"</div>";
+        "<span class='own-state'>"+(selected?"보유 중 · 사용 중":owned?"보유 중":"선택 가능")+"</span>"+btn+"</div>";
     }).join("");
   }
   var rec=saveState.records;
@@ -2287,34 +2282,8 @@ function closeShop(){
   if(modal) modal.classList.remove("show");
   updateSaveUi();
 }
-function purchaseChar(id){
-  var c=charById(id);
-  if(isCharOwned(c.id)){ setShopMessage(c.label+"은(는) 이미 보유 중이에요."); renderShop(); return; }
-  if(saveState.wallet<SHOP_PRICE){
-    setShopMessage("보유 점수가 부족해요. "+SHOP_PRICE+"점이 필요합니다.");
-    renderShop(); return;
-  }
-  saveState.wallet-=SHOP_PRICE;
-  saveState.ownedChars.push(c.id);
-  persistSave();
-  setShopMessage(c.label+" 구매 완료! 프로필로 선택할 수 있어요.");
-  renderShop();
-}
-function purchaseMat(id){
-  var m=matById(id);
-  if(isMatOwned(m.id)){ setShopMessage(m.label+"은(는) 이미 보유 중이에요."); renderShop(); return; }
-  if(saveState.wallet<SHOP_PRICE){
-    setShopMessage("보유 점수가 부족해요. "+SHOP_PRICE+"점이 필요합니다.");
-    renderShop(); return;
-  }
-  saveState.wallet-=SHOP_PRICE;
-  saveState.ownedMats.push(m.id);
-  persistSave();
-  setShopMessage(m.label+" 구매 완료! 적용할 수 있어요.");
-  renderShop();
-}
 function selectOwnedChar(id){
-  if(!isCharOwned(id)){ setShopMessage("잠긴 캐릭터는 먼저 구매해야 해요."); renderShop(); return; }
+  if(!isCharOwned(id)){ setShopMessage("선택할 수 없는 캐릭터예요."); renderShop(); return; }
   var oldLabel=charById(profile.char).label;
   profile.char=id;
   if(profile.name===oldLabel) profile.name=charById(id).label;
@@ -2327,7 +2296,7 @@ function selectOwnedChar(id){
   renderShop();
 }
 function selectOwnedMat(id){
-  if(!applyMat(id)){ setShopMessage("잠긴 매트는 먼저 구매해야 해요."); renderShop(); return; }
+  if(!applyMat(id)){ setShopMessage("선택할 수 없는 매트예요."); renderShop(); return; }
   setShopMessage(matById(id).label+"을(를) 적용했어요.");
   renderShop();
 }
@@ -7224,7 +7193,7 @@ function wireEvents(){
       b.onclick=function(){
         if(!profileDraft) return;
         if(!isCharOwned(c.id)){
-          setShopMessage(c.label+"은(는) 잠겨 있어요. 상점에서 "+SHOP_PRICE+"점에 구매하면 내 캐릭터로 선택할 수 있습니다.");
+          setShopMessage(c.label+"은(는) 선택할 수 없어요.");
           openShop();
           return;
         }
@@ -7263,12 +7232,12 @@ function wireEvents(){
   function applyProfile(){
     if(!profileDraft) return;
     if(!isCharOwned(profileDraft.char)){
-      setShopMessage("잠긴 캐릭터는 먼저 상점에서 구매해야 해요.");
+      setShopMessage("선택할 수 없는 캐릭터예요.");
       openShop();
       return;
     }
     if(!isMatOwned(profileDraft.mat)){
-      setShopMessage("잠긴 매트는 먼저 상점에서 구매해야 해요.");
+      setShopMessage("선택할 수 없는 매트예요.");
       openShop();
       return;
     }
@@ -7327,7 +7296,7 @@ function wireEvents(){
         "<span class='own-state'></span>";
       b.onclick=function(){
         if(!isMatOwned(m.id)){
-          setShopMessage(m.label+" 매트는 잠겨 있어요. 상점에서 "+SHOP_PRICE+"점에 구매하면 선택할 수 있습니다.");
+          setShopMessage(m.label+" 매트는 선택할 수 없어요.");
           openShop();
           return;
         }
@@ -7350,9 +7319,7 @@ function wireEvents(){
     var btn=ev.target.closest("button[data-shop-action]");
     if(!btn||btn.disabled) return;
     var action=btn.dataset.shopAction, id=btn.dataset.id;
-    if(action==="buy-char") purchaseChar(id);
-    else if(action==="buy-mat") purchaseMat(id);
-    else if(action==="select-char") selectOwnedChar(id);
+    if(action==="select-char") selectOwnedChar(id);
     else if(action==="select-mat") selectOwnedMat(id);
   });
   $("recordToggleBtn").onclick=toggleRecordSaving;
@@ -7526,7 +7493,7 @@ window.TICHU_TEST={
   saveState:function(){return JSON.parse(JSON.stringify(saveState));},
   profile:function(){return {name:profile.name,char:profile.char};},
   playerChars:function(){return playerChars.slice();},
-  openShop:openShop, purchaseChar:purchaseChar, purchaseMat:purchaseMat,
+  openShop:openShop,
   settleCompletedRound:settleCompletedRound,
   handStrength:handStrength, buildDeck:buildDeck,
   state:function(){return G;},
