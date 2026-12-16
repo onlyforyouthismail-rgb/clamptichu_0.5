@@ -1445,21 +1445,43 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
   .signal-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
   .signal-status{text-align:center;font-size:13px;font-weight:800;color:var(--gold2);line-height:1.6;word-break:keep-all;margin-top:10px;min-height:20px;}
   .room-code-note{display:block;font-size:12px;color:var(--muted);margin-top:2px;word-break:keep-all;}
-  .room-hint{text-align:center;font-size:13px;line-height:1.6;color:var(--muted);word-break:keep-all;margin:10px 0 4px;}
-  .room-seats{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:". partner ." "left center right" ". me .";gap:10px;align-items:stretch;margin:12px 0 4px;}
-  .room-seat{border-radius:16px;padding:10px 8px;text-align:center;background:var(--panel);border:1.5px solid rgba(216,179,106,.4);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
+  .room-hint{text-align:center;font-size:clamp(19px,5.4vw,24px);font-weight:900;line-height:1.35;color:var(--ink);word-break:keep-all;margin:8px 0 2px;}
+  .room-subhint{text-align:center;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;margin:0 0 4px;}
+  .room-seats{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:". partner ." "left center right" ". me .";gap:clamp(6px,2vw,12px);align-items:stretch;margin:12px auto 6px;max-width:620px;}
+  .room-seat{font-family:inherit;color:var(--ink);border-radius:20px;padding:12px 8px 11px;text-align:center;background:var(--panel);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:132px;width:100%;}
+  button.room-seat{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease;}
+  button.room-seat:hover,button.room-seat:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 2px var(--gold2);outline:none;}
+  button.room-seat:active{transform:scale(.98);}
   .room-seat.pos-partner{grid-area:partner;} .room-seat.pos-left{grid-area:left;}
   .room-seat.pos-right{grid-area:right;} .room-seat.pos-me{grid-area:me;}
-  .room-seat.team-us{border-color:var(--us);background:linear-gradient(180deg,rgba(13,84,66,.72),rgba(8,34,40,.92));}
-  .room-seat.team-them{border-color:rgba(255,90,110,.7);background:linear-gradient(180deg,rgba(88,16,36,.55),rgba(32,8,26,.9));}
-  .room-seat.is-me{box-shadow:0 0 0 2px var(--gold),0 6px 18px rgba(0,0,0,.5);}
-  .room-seat.disconnected{opacity:.72;}
-  .room-center{grid-area:center;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:800;color:var(--gold2);line-height:1.6;word-break:keep-all;padding:4px;}
-  .room-seat .avatar{width:56px;height:56px;flex-basis:56px;}
-  .room-seat .rs-role{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--gold2);word-break:keep-all;}
-  .room-seat .rs-name{font-size:16px;font-weight:900;word-break:keep-all;line-height:1.3;}
-  .room-seat .rs-kind{font-size:11.5px;font-weight:800;color:var(--muted);word-break:keep-all;line-height:1.45;}
+  .room-seat.team-us{border-color:var(--us);background:var(--player-us-bg);}
+  .room-seat.team-them{border-color:var(--them);background:var(--player-them-bg);}
+  .room-seat.is-host-seat{border-color:var(--gold);background:var(--surface);}
+  .room-seat.is-me{box-shadow:0 0 0 2px var(--gold),0 8px 22px rgba(0,0,0,.35);}
+  .room-seat.occupied{opacity:.92;}
+  .room-seat.disconnected{opacity:.78;border-style:dashed;}
+  .room-center{grid-area:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:900;color:var(--gold2);line-height:1.5;word-break:keep-all;padding:10px 4px;border:2px solid var(--gold);border-radius:50%;background:var(--surface);min-height:118px;box-shadow:inset 0 0 0 6px var(--panel),inset 0 0 0 8px var(--line);}
+  .room-center .rc-table{font-size:15px;color:var(--muted);font-weight:800;}
+  .room-seat .avatar{width:48px;height:48px;flex-basis:48px;}
+  .room-seat .rs-role{font-size:12px;font-weight:900;letter-spacing:.02em;word-break:keep-all;line-height:1.35;}
+  .room-seat.team-us .rs-role{color:var(--us-bright);}
+  .room-seat.team-them .rs-role{color:var(--them-soft);}
+  .room-seat.is-host-seat .rs-role{color:var(--gold2);}
+  .room-seat .rs-name{font-size:clamp(17px,4.8vw,21px);font-weight:900;word-break:keep-all;line-height:1.25;overflow-wrap:anywhere;}
+  .room-seat .rs-kind{font-size:12px;font-weight:800;color:var(--muted);word-break:keep-all;line-height:1.4;overflow-wrap:anywhere;}
+  .room-seat .rs-action{margin-top:4px;font-size:13.5px;font-weight:900;color:var(--gold2);word-break:keep-all;}
+  .room-seat .rs-mine{display:inline-block;background:linear-gradient(180deg,#f0d48c,#c9a24d);color:#3a2705;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:900;}
   .room-seat .btn{margin-top:5px;}
+  .room-bottom-note{text-align:center;font-size:14px;font-weight:800;color:var(--muted);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;margin:12px auto 2px;max-width:520px;word-break:keep-all;}
+  @media (max-width:480px){
+    #roomModal .modal{padding:14px 10px;}
+    .room-seat{min-height:118px;padding:9px 4px;border-radius:16px;}
+    .room-seat .avatar{width:38px;height:38px;flex-basis:38px;}
+    .room-seat .rs-role{font-size:11px;}
+    .room-seat .rs-kind{font-size:11px;}
+    .room-seat .rs-action{font-size:12.5px;}
+    .room-center{min-height:104px;font-size:12.5px;padding:6px 2px;}
+  }
   .ai-editor{margin-top:12px;background:rgba(5,6,26,.55);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;text-align:left;}
   .ai-editor h3{margin:0 0 8px;font-size:15px;color:var(--gold2);text-align:center;}
   .ai-editor .editor-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0;}
@@ -1709,9 +1731,11 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
 
 <div class="modal-wrap" id="roomModal">
   <div class="modal">
-    <h2 id="roomTitle">함께하기 대기실</h2>
-    <div class="room-code-line">방 코드<b id="roomCodeText">----</b><span class="room-code-note">상대에게 이 코드를 알려주거나 초대 링크를 보내세요</span></div>
-    <p class="room-hint" id="roomHint">방 코드로 들어온 사람은 원하는 자리를 고를 수 있어요. 빈자리는 AI가 채웁니다.</p>
+    <h2 id="roomTitle">함께하기 방 ----</h2>
+    <p class="room-hint" id="roomHint">앉을 자리를 눌러주세요</p>
+    <p class="room-subhint" id="roomSubHint">방장(아래)과 마주 앉으면 같은 팀이에요</p>
+    <div class="room-seats" id="roomSeats"></div>
+    <div id="aiEditor"></div>
     <div class="signal-box" id="hostSignal" style="display:none">
       <h3>사람 초대하기</h3>
       <p class="signal-step">상대가 <b>방 코드</b>를 입력하거나 <b>초대 링크</b>를 열면 바로 들어와요. 따로 주고받을 코드는 없어요.</p>
@@ -1730,8 +1754,6 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <button class="btn small" id="reconnectBtn" type="button" style="display:none">다시 연결하기</button>
       </div>
     </div>
-    <div class="room-seats" id="roomSeats"></div>
-    <div id="aiEditor"></div>
     <div class="room-controls">
       <div class="score-row"><span>점수 방식</span><span class="seg" id="roomScoreModes">
         <button type="button" data-score-mode="1000">1000점</button>
@@ -1749,6 +1771,7 @@ document.documentElement.style.colorScheme=document.documentElement.dataset.them
         <button class="btn" id="roomLeaveBtn" type="button">나가기</button>
       </div>
     </div>
+    <div class="room-bottom-note" id="roomBottomNote">자리를 고르면 바로 게임에 들어가요</div>
     <div class="mp-error" id="roomError" aria-live="polite" style="text-align:center"></div>
   </div>
 </div>
@@ -6713,40 +6736,46 @@ function renderSignalPanel(){
 function renderRoom(){
   var modal=$("roomModal");
   if(!modal||!MP.role) return;
-  $("roomCodeText").textContent=MP.code||"----";
   renderSignalPanel();
-  $("roomTitle").textContent=MP.started?"함께하기 방":"함께하기 대기실";
+  $("roomTitle").textContent="함께하기 방 "+(MP.code||"----");
   var seats, viewSeat;
   if(MP.role==="host"){
     seats=seatsPayload(); viewSeat=0;
   }else{
     seats=MP.roomSeatsCanonical||null;
-    viewSeat=MP.mySeat==null?0:MP.mySeat;
+    viewSeat=0; /* 방장은 항상 아래 고정 — 시안 배치 */
   }
-  var hint=$("roomHint");
+  var hint=$("roomHint"), subHint=$("roomSubHint");
   if(MP.role==="host"){
-    hint.textContent=MP.started?
-      "게임이 진행 중이에요. AI 자리의 난이도와 프로필은 여기서 바꿀 수 있고, 연결이 끊긴 사람은 AI가 대신 둡니다. 같은 방 코드로 다시 들어오면 자리를 이어받을 수 있어요.":
-      "방 코드나 초대 링크를 알려주면 상대가 바로 들어와요. 들어온 사람은 원하는 자리(파트너·왼쪽 상대·오른쪽 상대)를 고를 수 있고, 빈자리는 AI가 채워 항상 2:2로 플레이합니다. AI 자리는 난이도와 프로필을 바꿀 수 있어요.";
+    hint.textContent=MP.started?"게임이 진행 중이에요":"상대가 앉을 자리를 고르는 중이에요";
+    subHint.textContent=MP.started?
+      "AI 자리를 눌러 난이도와 프로필을 바꿀 수 있어요. 연결이 끊긴 사람은 AI가 대신 둡니다.":
+      "방 코드나 초대 링크를 알려주세요. 빈자리는 AI가 채워 항상 2:2로 플레이하고, AI 자리를 누르면 난이도와 프로필을 바꿀 수 있어요.";
   }else if(!MP.admitted||!MP.mqttConnected||MP.guestState==="disconnected"){
     hint.textContent=MP.guestState==="disconnected"||(MP.admitted&&!MP.mqttConnected)?
-      "연결이 끊겼어요. 자동으로 다시 연결되면 자리를 이어받을 수 있어요.":
-      "방에 연결 중이에요. 연결되면 원하는 자리를 고를 수 있습니다.";
+      "연결이 끊겼어요":"방에 연결 중이에요";
+    subHint.textContent=MP.guestState==="disconnected"||(MP.admitted&&!MP.mqttConnected)?
+      "자동으로 다시 연결되면 자리를 이어받을 수 있어요.":
+      "연결되면 앉을 자리를 고를 수 있어요.";
   }else if(MP.mySeat==null&&!MP.started){
-    hint.textContent="앉고 싶은 자리를 골라주세요. 정면이 방장의 파트너, 왼쪽·오른쪽이 상대 자리예요. 남는 자리는 AI가 채웁니다.";
+    hint.textContent="앉을 자리를 눌러주세요";
+    subHint.textContent="방장(아래)과 마주 앉으면 같은 팀이에요";
   }else if(MP.started&&MP.mySeat==null){
-    hint.textContent="게임이 진행 중이에요. 연결이 끊긴 사람의 자리가 있으면 이어받을 수 있고, 빈 AI 자리는 다음 대기실에서 고를 수 있어요.";
+    hint.textContent="이어받을 자리를 눌러주세요";
+    subHint.textContent="게임이 진행 중이에요. 연결이 끊긴 사람의 자리를 이어받으면 바로 합류해요.";
   }else{
-    hint.textContent=MP.started?
-      "게임이 진행 중이에요. 나가면 AI가 대신 둡니다.":
-      "자리를 골랐어요. 방장이 게임을 시작하면 바로 플레이합니다. 다른 빈자리로 옮길 수도 있어요.";
+    hint.textContent=MP.started?"게임이 진행 중이에요":"자리를 골랐어요";
+    subHint.textContent=MP.started?
+      "나가면 AI가 대신 둡니다.":
+      "방장이 게임을 시작하면 바로 플레이해요. 다른 빈자리를 눌러 옮길 수도 있어요.";
   }
   var grid=$("roomSeats");
   if(!seats){
-    grid.innerHTML="<div class='room-center' style='grid-column:1/-1'>"+
-      "방장과 연결되면 자리가 표시돼요.</div>";
+    grid.innerHTML="<div class='room-center' style='grid-column:1/-1;border-radius:24px'>"+
+      "<span class='rc-table'>테이블</span>방장과 연결되면 자리가 표시돼요</div>";
   }else{
     var posClass={0:"pos-me",1:"pos-right",2:"pos-partner",3:"pos-left"};
+    var posLabel={0:"아래 · 방장",1:"오른쪽 · 상대팀",2:"정면 · 방장과 같은 팀",3:"왼쪽 · 상대팀"};
     var html="";
     [2,3,1,0].forEach(function(local){
       var canonical=(viewSeat+local)%4;
@@ -6755,31 +6784,54 @@ function renderRoom(){
       var us=(local%2===0);
       var isMe=(MP.role==="host"&&canonical===0)||
                (MP.role==="guest"&&MP.mySeat===canonical);
-      var kindText;
-      if(seat.kind==="host") kindText="방장 · 사람";
-      else if(seat.kind==="guest")
-        kindText=seat.connected?"사람":"연결 끊김 · AI 대행";
-      else kindText="AI · "+difficultyLabel(seat.difficulty);
-      var action="";
-      if(MP.role==="guest"&&MP.admitted&&MP.mqttConnected&&!MP.started&&seat.kind==="ai")
-        action="<button class='btn small gold' type='button' data-room-action='sit' data-seat='"+canonical+"'>"+
-          (MP.mySeat==null?"여기 앉기":"자리 옮기기")+"</button>";
-      else if(MP.role==="guest"&&MP.admitted&&MP.mqttConnected&&MP.started&&seat.kind==="guest"&&!seat.connected&&MP.mySeat==null)
-        action="<button class='btn small gold' type='button' data-room-action='sit' data-seat='"+canonical+"'>자리 이어받기</button>";
-      else if(MP.role==="guest"&&MP.admitted&&MP.mqttConnected&&!MP.started&&isMe)
-        action="<button class='btn small' type='button' data-room-action='stand'>일어나기</button>";
-      else if(MP.role==="host"&&seat.kind==="ai")
-        action="<button class='btn small' type='button' data-room-action='edit' data-seat='"+canonical+"'>AI 설정</button>";
-      html+="<div class='room-seat "+posClass[local]+" "+(us?"team-us":"team-them")+
-        (isMe?" is-me":"")+((seat.kind==="guest"&&!seat.connected)?" disconnected":"")+"'>"+
-        "<div class='rs-role'><span class='team-pill "+(us?"us":"them")+"'>"+(us?"우리팀":"상대팀")+"</span> "+
-        escapeHtml(roomSeatRoleLabel(canonical,viewSeat))+"</div>"+
+      var canSit=MP.role==="guest"&&MP.admitted&&MP.mqttConnected&&
+        ((!MP.started&&seat.kind==="ai")||
+         (MP.started&&seat.kind==="guest"&&!seat.connected&&MP.mySeat==null));
+      var canEdit=MP.role==="host"&&seat.kind==="ai";
+      var nameText, kindText, actionText="";
+      if(seat.kind==="host"){
+        nameText=seat.name+" (방장)";
+        kindText=isMe?"내 자리예요":"이미 앉아 있어요";
+      }else if(seat.kind==="guest"&&seat.connected){
+        nameText=seat.name;
+        kindText=isMe?"":(MP.started?"게임 중이에요":"이미 앉아 있어요");
+      }else if(seat.kind==="guest"&&!seat.connected){
+        nameText=seat.name;
+        kindText="연결 끊김 · AI 대행 중";
+        if(canSit) actionText="눌러서 자리 이어받기";
+      }else{ /* AI 자리 */
+        if(MP.role==="guest"&&canSit){
+          nameText="빈자리";
+          kindText="AI "+seat.name+" · "+difficultyLabel(seat.difficulty);
+          actionText=MP.mySeat==null?"눌러서 앉기":"눌러서 이 자리로 옮기기";
+        }else{
+          nameText="AI "+seat.name;
+          kindText=difficultyLabel(seat.difficulty)+" · "+ch.label;
+          if(canEdit) actionText="눌러서 AI 설정";
+        }
+      }
+      var inner="<div class='rs-role'>"+escapeHtml(posLabel[local])+"</div>"+
         "<div class='avatar' title='"+escapeHtml(ch.label+" · "+ch.series)+"' style='"+charBgStyle(ch)+"'></div>"+
-        "<div class='rs-name'>"+escapeHtml(seat.name)+(isMe?" (나)":"")+"</div>"+
-        "<div class='rs-kind'>"+escapeHtml(kindText)+" · "+escapeHtml(ch.label)+"</div>"+
-        action+"</div>";
+        "<div class='rs-name'>"+escapeHtml(nameText)+"</div>"+
+        (isMe&&seat.kind!=="host"?"<span class='rs-mine'>내 자리</span>":"")+
+        (kindText?"<div class='rs-kind'>"+escapeHtml(kindText)+"</div>":"")+
+        (actionText?"<div class='rs-action'>"+escapeHtml(actionText)+"</div>":"")+
+        ((MP.role==="guest"&&MP.admitted&&MP.mqttConnected&&!MP.started&&isMe&&seat.kind!=="host")?
+          "<button class='btn small' type='button' data-room-action='stand'>일어나기</button>":"");
+      var cls="room-seat "+posClass[local]+" "+(us?"team-us":"team-them")+
+        (canonical===0?" is-host-seat":"")+(isMe?" is-me":"")+
+        ((seat.kind==="guest"&&seat.connected)||seat.kind==="host"?" occupied":"")+
+        ((seat.kind==="guest"&&!seat.connected)?" disconnected":"");
+      if(canSit)
+        html+="<button class='"+cls+"' type='button' data-room-action='sit' data-seat='"+canonical+
+          "' aria-label='"+escapeHtml(posLabel[local]+" "+nameText+" "+actionText)+"'>"+inner+"</button>";
+      else if(canEdit)
+        html+="<button class='"+cls+"' type='button' data-room-action='edit' data-seat='"+canonical+
+          "' aria-label='"+escapeHtml(posLabel[local]+" "+nameText+" AI 설정")+"'>"+inner+"</button>";
+      else
+        html+="<div class='"+cls+"' aria-disabled='true'>"+inner+"</div>";
       if(local===3)
-        html+="<div class='room-center'>2 : 2<br>빈자리는 AI</div>";
+        html+="<div class='room-center'><span class='rc-table'>테이블</span>2 : 2</div>";
     });
     grid.innerHTML=html;
   }
